@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Build the visual map page: site/map.html
+"""Build the interactive map page and the machine-readable variant data.
 
-Reads data/*.json and conf/*.yaml and writes one self-contained HTML page
-with inline CSS and one inline SVG diagram. No external assets.
+Writes:
+    site/map.html        — interactive variant builder (self-contained page)
+    site/variants.json   — the same data, for a platform to read
 """
 from __future__ import annotations
 
 import json
-from collections import Counter
 from pathlib import Path
 
 import yaml
@@ -18,14 +18,287 @@ SITE = ROOT / "site"
 
 SITE_NAMES = {"BLR": "Bengaluru HQ", "LKO": "Lucknow North Hub", "BBS": "Bhubaneswar East Field Hub"}
 
+LEVEL_MEANING = {
+    "TL-1": "Baseline — opportunistic, commodity, no targeted adversary",
+    "TL-2": "Elevated — organised crime, commodity ransomware, phishing",
+    "TL-3": "Substantial — targeted activity, some capability, insider risk",
+    "TL-4": "High — well-resourced, persistent",
+    "TL-5": "Critical — nation-state, supply chain, critical infrastructure grade",
+}
 
-def bar(label: str, n: int, total: int, colour: str = "#4b7bec") -> str:
-    pct = 0 if not total else round(100 * n / total, 1)
-    return (
-        f'<div class="bar"><span class="bl">{label}</span>'
-        f'<span class="bt"><span class="bf" style="width:{pct}%;background:{colour}"></span></span>'
-        f'<span class="bn">{n}</span></div>'
-    )
+PAGE = r"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InfraMap01 — interactive map</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap navin">
+  <a class="brand" href="../index.html">JanSetu <span>· InfraMap portal</span></a>
+  <div class="links">
+    <a href="../index.html">Home</a>
+    <a href="index.html">InfraMap01</a>
+    <a class="on" href="map.html">Interactive map</a>
+    <a href="../how-to.html">How to use</a>
+  </div>
+</div></nav>
+
+<main class="wrap layout">
+  <div>
+    <h1>InfraMap01 — build a variant</h1>
+    <p class="lead">Pick a size and a threat level. The numbers below are derived from the fleet bands and the
+    telemetry formulas — not typed in. Copy the build command, or download the variant parameters.</p>
+
+    <section class="builder" aria-label="Variant builder">
+      <div>
+        <label class="ctl" for="size">Size (S1–S9)</label>
+        <select id="size"></select>
+      </div>
+      <div>
+        <label class="ctl" for="threat">Threat level (TL-1–TL-5)</label>
+        <select id="threat"></select>
+      </div>
+      <div>
+        <label class="ctl" for="devices">Devices <output id="devout">565</output></label>
+        <input type="range" id="devices" min="10" max="60000" step="5" value="565">
+      </div>
+      <div>
+        <label class="ctl" for="seed">Seed</label>
+        <input type="number" id="seed" value="20261228">
+      </div>
+    </section>
+
+    <div class="grid g4 out">
+      <div class="stat"><b id="o-band">T1</b><span>fleet band</span></div>
+      <div class="stat"><b id="o-devices">565</b><span>devices</span></div>
+      <div class="stat"><b id="o-staff">595</b><span>staff</span></div>
+      <div class="stat"><b id="o-cards">8</b><span>threat cards in play</span></div>
+    </div>
+
+    <h2>Telemetry budget</h2>
+    <table>
+      <thead><tr><th>Measure</th><th>Value</th><th>How it is derived</th></tr></thead>
+      <tbody>
+        <tr><td>Keep-alive ingress</td><td id="o-keep">—</td><td>devices × 96 pings a day ÷ 86,400</td></tr>
+        <tr><td>Inventory ingress</td><td id="o-inv">—</td><td>devices × 20 events a day ÷ 86,400</td></tr>
+        <tr><td>Aggregate ingress</td><td id="o-tot">—</td><td>the two above, added</td></tr>
+        <tr><td>Band ceiling</td><td id="o-ceil">—</td><td>top of the band × 116 ÷ 86,400</td></tr>
+        <tr><td>Share of ceiling</td><td id="o-share">—</td><td>aggregate ÷ ceiling</td></tr>
+        <tr><td>Wake-up burst</td><td id="o-burst">—</td><td>top of the band ÷ dispersal window</td></tr>
+      </tbody>
+    </table>
+
+    <h2>The estate</h2>
+    <div class="grid g3" id="sites"></div>
+
+    <h2>Network map</h2>
+    <svg viewBox="0 0 880 330" role="img" aria-label="Network map: three sites tunnel to a cloud VPC">
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="16" y="20" width="210" height="70" rx="8"/>
+        <rect x="16" y="125" width="210" height="70" rx="8"/>
+        <rect x="16" y="230" width="210" height="70" rx="8"/>
+        <rect x="560" y="70" width="300" height="180" rx="8"/>
+        <path d="M226 55 C 400 55, 400 130, 560 130" marker-end="url(#a)"/>
+        <path d="M226 160 L 560 160" marker-end="url(#a)"/>
+        <path d="M226 265 C 400 265, 400 200, 560 200" marker-end="url(#a)"/>
+      </g>
+      <g fill="currentColor" font-size="13" font-family="system-ui, sans-serif">
+        <text x="30" y="45" font-weight="600">Bengaluru HQ · 10.10.0.0/16</text>
+        <text x="30" y="63">65 staff · 65 laptops · 4 IT</text>
+        <text x="30" y="80" font-size="11">ISP-A + ISP-B · UTM · WireGuard</text>
+        <text x="30" y="150" font-weight="600">Lucknow North Hub · 10.20.0.0/16</text>
+        <text x="30" y="168">180 staff · 150 desktops</text>
+        <text x="30" y="185" font-size="11">ISP-A · UTM · WireGuard</text>
+        <text x="30" y="255" font-weight="600">Bhubaneswar East Field Hub · 10.30.0.0/16</text>
+        <text x="30" y="273">350 staff · 320 tablets + 30 laptops</text>
+        <text x="30" y="290" font-size="11">ISP-A + ISP-B · 4G/5G field links</text>
+        <text x="576" y="96" font-weight="600">Cloud VPC · 10.100.0.0/16</text>
+        <text x="576" y="118">app 10.100.10.0/24</text>
+        <text x="576" y="136">data 10.100.20.0/24</text>
+        <text x="576" y="154">mgmt 10.100.30.0/24</text>
+        <text x="576" y="184" font-size="12">Citizen grievance portal</text>
+        <text x="576" y="202" font-size="12">Call-centre CRM · enrolment sync API</text>
+        <text x="576" y="228" font-size="11">India Stack stubs: e-KYC · DigiLocker · e-District · PFMS</text>
+      </g>
+    </svg>
+    <p class="muted">Synthetic addressing in RFC 1918 space. Tunnels: WireGuard to the cloud VPC.
+    The diagram is the reference map (S2); the numbers above follow the controls.</p>
+
+    <h2>Threat pack at <span id="o-level">TL-3</span></h2>
+    <table>
+      <thead><tr><th>Card</th><th>Scenario</th><th>Level</th><th>CSF</th><th>800-53</th><th>ATT&amp;CK</th><th>OCSF</th><th>Clock</th></tr></thead>
+      <tbody id="pack"></tbody>
+    </table>
+
+    <h2>Build this variant</h2>
+    <pre><code id="cmd">—</code></pre>
+    <div class="btns">
+      <button class="btn primary" id="copy">Copy the command</button>
+      <button class="btn" id="dl">Download variant.json</button>
+    </div>
+    <p class="muted" id="variant-id">Variant S2-TL-3</p>
+  </div>
+
+  <aside class="help">
+    <h2>Help</h2>
+    <h3>What this page is</h3>
+    <p>A builder. Choose parameters, see the derived numbers, copy the command or download the
+    parameters. Nothing here changes the published map.</p>
+    <h3>Size</h3>
+    <p>Sets devices, band, sites and staff. Bands: T0 10–250 · T1 251–5,000 · T2 5,001–50,000 ·
+    T3 50,001–500,000.</p>
+    <h3>Devices</h3>
+    <p>The slider makes a custom size. The band is read off the count — you do not choose it.</p>
+    <h3>Threat level</h3>
+    <p>Adds cards. A higher level keeps every card from the lower ones — the pack is cumulative.</p>
+    <h3>Seed</h3>
+    <p>The generator starts from this number. Same seed and parameters give byte-identical data.</p>
+    <h3>EPS</h3>
+    <p>Events per second. Heartbeat 96 a node a day, inventory about 20 a node a day; divide by 86,400.</p>
+    <h3>Next</h3>
+    <ul>
+      <li><a href="index.html">Map overview</a></li>
+      <li><a href="../how-to.html">How to use an image</a></li>
+      <li><a href="catalogue.json">catalogue.json</a></li>
+    </ul>
+  </aside>
+</main>
+
+<script>
+const DATA = __DATA__;
+const $ = (id) => document.getElementById(id);
+const rank = (l) => parseInt(l.split("-")[1], 10);
+const BANDS = [
+  {id:"T0", hi:250,    w:null},
+  {id:"T1", hi:5000,   w:100},
+  {id:"T2", hi:50000,  w:34},
+  {id:"T3", hi:500000, w:32}
+];
+const bandOf = (n) => BANDS.find((b) => n <= b.hi) || BANDS[3];
+
+let state = { sizeId: DATA.map.size_id, threat: DATA.map.threat_level, devices: DATA.map.devices, seed: DATA.map.seed };
+
+// fill the two list boxes
+DATA.sizes.forEach((s) => {
+  const o = document.createElement("option");
+  o.value = s.id; o.textContent = s.id + " — " + s.label + " (" + s.devices.toLocaleString() + " devices, " + s.band + ")";
+  $("size").appendChild(o);
+});
+DATA.levels.forEach((l) => {
+  const o = document.createElement("option");
+  o.value = l.id; o.textContent = l.id + " — " + l.short;
+  $("threat").appendChild(o);
+});
+$("size").value = state.sizeId;
+$("threat").value = state.threat;
+$("devices").value = state.devices;
+$("seed").value = state.seed;
+
+function fmt(n, d) { return Number(n).toFixed(d); }
+
+function render() {
+  const n = state.devices;
+  const b = bandOf(n);
+  const size = DATA.sizes.find((s) => s.id === state.sizeId);
+  const staff = size && size.devices === n ? size.staff : Math.round(n * DATA.base.staff / DATA.base.devices);
+  const cards = DATA.cards.filter((c) => rank(c.level) <= rank(state.threat));
+  const keep = n * 96 / 86400, inv = n * 20 / 86400, tot = keep + inv;
+  const ceil = b.hi * 116 / 86400;
+
+  $("o-band").textContent = b.id;
+  $("o-devices").textContent = n.toLocaleString();
+  $("o-staff").textContent = staff.toLocaleString();
+  $("o-cards").textContent = cards.length;
+  $("o-level").textContent = state.threat;
+
+  $("o-keep").textContent = fmt(keep, 2) + " EPS";
+  $("o-inv").textContent = fmt(inv, 2) + " EPS";
+  $("o-tot").textContent = fmt(tot, 2) + " EPS";
+  $("o-ceil").textContent = fmt(ceil, 1) + " EPS";
+  $("o-share").textContent = fmt(100 * tot / ceil, 1) + "%";
+  $("o-burst").textContent = b.w ? fmt(b.hi / b.w, 0) + " EPS over " + b.w + " s" : "single host";
+
+  // sites scale with the chosen size
+  const sitesEl = $("sites");
+  sitesEl.innerHTML = "";
+  DATA.sites.forEach((s) => {
+    const dv = Math.round(n * s.devices / DATA.base.devices);
+    const st = Math.round(staff * s.staff / DATA.base.staff);
+    const d = document.createElement("div");
+    d.className = "card sitecard";
+    d.innerHTML = "<h3>" + s.name + " <span class='tag'>" + s.id + "</span></h3>" +
+      "<p class='muted'>" + s.role + "</p>" +
+      "<p><strong>" + st.toLocaleString() + "</strong> staff · <strong>" + dv.toLocaleString() + "</strong> devices</p>" +
+      "<p class='muted'>" + s.subnet + " · " + s.vlans + "</p>";
+    sitesEl.appendChild(d);
+  });
+
+  const tb = $("pack");
+  tb.innerHTML = "";
+  cards.forEach((c) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td><code>" + c.id + "</code></td><td>" + c.title + "</td><td>" + c.level + "</td>" +
+      "<td>" + c.csf + "</td><td>" + c.control + "</td><td>" + (c.attack.join(", ") || "—") + "</td>" +
+      "<td>" + c.ocsf.join(", ") + "</td><td>" + c.clock + "</td>";
+    tb.appendChild(tr);
+  });
+
+  const vid = state.sizeId + "-" + state.threat;
+  $("variant-id").textContent = "Variant " + vid + " · seed " + state.seed;
+  $("cmd").textContent = "python3 code/generate.py --size " + state.sizeId + " --threat " + state.threat +
+    " --seed " + state.seed + " --out out/" + vid;
+  $("devout").textContent = n.toLocaleString();
+}
+
+$("size").addEventListener("change", (e) => {
+  state.sizeId = e.target.value;
+  const s = DATA.sizes.find((x) => x.id === state.sizeId);
+  state.devices = s.devices;
+  $("devices").value = s.devices;
+  render();
+});
+$("threat").addEventListener("change", (e) => { state.threat = e.target.value; render(); });
+$("devices").addEventListener("input", (e) => {
+  state.devices = parseInt(e.target.value, 10);
+  const m = DATA.sizes.find((s) => s.devices === state.devices);
+  if (m) state.sizeId = m.id;
+  $("size").value = state.sizeId;
+  render();
+});
+$("seed").addEventListener("input", (e) => { state.seed = parseInt(e.target.value, 10) || 0; render(); });
+
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("cmd").textContent); $("copy").textContent = "Copied"; }
+  catch (err) { $("copy").textContent = "Select and copy the line"; }
+});
+$("dl").addEventListener("click", () => {
+  const payload = {
+    schema: "inframap-variant/v0.1",
+    map_id: DATA.map.id,
+    variant: state.sizeId + "-" + state.threat,
+    size: state.sizeId,
+    threat_level: state.threat,
+    devices: state.devices,
+    band: bandOf(state.devices).id,
+    seed: state.seed
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2) + "\n"], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "variant-" + state.sizeId + "-" + state.threat + ".json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+render();
+</script>
+</body>
+</html>
+"""
 
 
 def main() -> None:
@@ -37,179 +310,40 @@ def main() -> None:
     variants = yaml.safe_load((ROOT / "conf" / "variants.yaml").read_text())
     library = yaml.safe_load((ROOT / "conf" / "threat-library.yaml").read_text())["cards"]
 
-    n_dev = len(devices)
-    n_ppl = len(people)
-    types = Counter(d["type"] for d in devices)
-    oses = Counter(d["os"] for d in devices)
-    comp = Counter(d["compliance"] for d in devices)
-    state = Counter(d["state"] for d in devices)
-    enc = sum(1 for d in devices if d["encrypted"])
-    ages = [d["days_since_patch"] for d in devices]
-    fresh = sum(1 for a in ages if a <= 14)
-    mid = sum(1 for a in ages if 15 <= a <= 60)
-    stale = sum(1 for a in ages if a > 60)
+    sizes = variants["sizes"]
+    size_id = next((s["id"] for s in sizes if s["devices"] == len(devices)), "S2")
 
-    by_site_dev = Counter(d["site"] for d in devices)
-    by_site_ppl = Counter(p["site"] for p in people)
-
-    # site cards
-    site_cards = []
+    sites = []
     for sid, s in network["sites"].items():
-        dv = [d for d in devices if d["site"] == sid]
-        tc = Counter(d["type"] for d in dv)
-        mix = ", ".join(f"{n} {t.replace('android_tablet', 'tablet')}" for t, n in tc.items())
-        vlans = " · ".join(f'{v["name"]} {v["subnet"]}' for v in s["vlans"])
-        site_cards.append(
-            f'<div class="card"><h3>{SITE_NAMES[sid]} <span class="tag">{sid}</span></h3>'
-            f'<p class="muted">{org["sites"][list(SITE_NAMES).index(sid)]["role"]}</p>'
-            f'<p><strong>{by_site_ppl[sid]}</strong> staff · <strong>{by_site_dev[sid]}</strong> devices ({mix})</p>'
-            f'<p class="muted">subnet {s["subnet"]} · {vlans}</p>'
-            f'<p class="muted">uplinks {", ".join(s["uplinks"])}</p></div>'
-        )
+        sites.append({
+            "id": sid,
+            "name": SITE_NAMES.get(sid, sid),
+            "role": next(x["role"] for x in org["sites"] if x["id"] == sid),
+            "staff": sum(1 for p in people if p["site"] == sid),
+            "devices": sum(1 for d in devices if d["site"] == sid),
+            "subnet": s["subnet"],
+            "vlans": " · ".join(f'{v["name"]} {v["subnet"]}' for v in s["vlans"]),
+        })
 
-    # threat pack rows
-    rank = {"TL-1": 1, "TL-2": 2, "TL-3": 3, "TL-4": 4, "TL-5": 5}
-    pack = sorted(threats["cards"], key=lambda c: (rank[c["level"]], c["id"]))
-    card_rows = "".join(
-        f'<tr><td><code>{c["id"]}</code></td><td>{c["title"]}</td><td>{c["level"]}</td>'
-        f'<td>{c["csf"]}</td><td>{c["control"]}</td>'
-        f'<td>{", ".join(c["attack"]) or "—"}</td><td>{", ".join(str(x) for x in c["ocsf"])}</td>'
-        f'<td>{c["clock"]}</td></tr>'
-        for c in pack
-    )
+    data = {
+        "map": {
+            "id": org["map_id"], "name": org["name"], "vertical": org["vertical"], "band": org["band"],
+            "devices": len(devices), "sites": org["totals"]["sites"],
+            "threat_level": threats["threat_level"], "size_id": size_id, "seed": 20261228,
+        },
+        "base": {"staff": len(people), "devices": len(devices)},
+        "sizes": [{"id": s["id"], "label": s["label"], "band": s["band"],
+                   "devices": s["devices"], "sites": s["sites"], "staff": s["staff"]} for s in sizes],
+        "levels": [{"id": lv, "short": LEVEL_MEANING[lv].split(" — ")[0], "meaning": LEVEL_MEANING[lv]} for lv in variants["threat_levels"]],
+        "cards": [{"id": c["id"], "title": c["title"], "level": c["level"], "csf": c["csf"],
+                   "control": c["control"], "attack": c["attack"], "ocsf": c["ocsf"], "clock": c["clock"]}
+                  for c in library],
+        "sites": sites,
+    }
 
-    # variant grid
-    levels = variants["threat_levels"]
-    head = "".join(f"<th>{lv}</th>" for lv in levels)
-    rows = []
-    for s in variants["sizes"]:
-        cells = "".join(
-            f'<td class="{"on" if (s["id"] == "S2" and lv == threats["threat_level"]) else ""}">{s["devices"]:,}</td>'
-            for lv in levels
-        )
-        rows.append(f'<tr><th>{s["id"]} · {s["label"]} · {s["band"]}</th>{cells}</tr>')
-
-    svg = f"""
-<svg viewBox="0 0 880 330" role="img" aria-label="Network map: three sites tunnel to a cloud VPC">
-  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-    <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
-  <g fill="none" stroke="currentColor" stroke-width="1.5">
-    <rect x="16" y="20" width="210" height="70" rx="8"/>
-    <rect x="16" y="125" width="210" height="70" rx="8"/>
-    <rect x="16" y="230" width="210" height="70" rx="8"/>
-    <rect x="560" y="70" width="300" height="180" rx="8"/>
-    <path d="M226 55 C 400 55, 400 130, 560 130" marker-end="url(#a)"/>
-    <path d="M226 160 L 560 160" marker-end="url(#a)"/>
-    <path d="M226 265 C 400 265, 400 200, 560 200" marker-end="url(#a)"/>
-  </g>
-  <g fill="currentColor" font-size="13" font-family="system-ui, sans-serif">
-    <text x="30" y="45" font-weight="600">Bengaluru HQ · 10.10.0.0/16</text>
-    <text x="30" y="63">65 staff · 65 laptops · 4 IT</text>
-    <text x="30" y="80" font-size="11">ISP-A + ISP-B · UTM · WireGuard</text>
-    <text x="30" y="150" font-weight="600">Lucknow North Hub · 10.20.0.0/16</text>
-    <text x="30" y="168">180 staff · 150 desktops</text>
-    <text x="30" y="185" font-size="11">ISP-A · UTM · WireGuard</text>
-    <text x="30" y="255" font-weight="600">Bhubaneswar East Field Hub · 10.30.0.0/16</text>
-    <text x="30" y="273">350 staff · 320 tablets + 30 laptops</text>
-    <text x="30" y="290" font-size="11">ISP-A + ISP-B · 4G/5G field links</text>
-    <text x="576" y="96" font-weight="600">Cloud VPC · 10.100.0.0/16</text>
-    <text x="576" y="118">app 10.100.10.0/24</text>
-    <text x="576" y="136">data 10.100.20.0/24</text>
-    <text x="576" y="154">mgmt 10.100.30.0/24</text>
-    <text x="576" y="184" font-size="12">Citizen grievance portal</text>
-    <text x="576" y="202" font-size="12">Call-centre CRM · enrolment sync API</text>
-    <text x="576" y="228" font-size="11">India Stack stubs: e-KYC · DigiLocker · e-District · PFMS</text>
-  </g>
-</svg>"""
-
-    html = f"""<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>InfraMap01 — visual map</title>
-<style>
-  :root {{ color-scheme: light dark; }}
-  body {{ font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; }}
-  main {{ max-width: 920px; margin: 0 auto; padding: 2.2rem 1.2rem 4rem; }}
-  h1 {{ font-size: 1.6rem; margin: 0 0 .2rem; }}
-  h2 {{ font-size: 1.1rem; margin: 2.2rem 0 .6rem; }}
-  p, li {{ line-height: 1.5; }}
-  .muted {{ opacity: .72; font-size: .88rem; }}
-  .tag {{ display: inline-block; border: 1px solid currentColor; border-radius: 999px;
-         padding: .05rem .5rem; font-size: .74rem; margin-right: .3rem; }}
-  .stats {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .7rem; margin: 1.2rem 0; }}
-  .stat {{ border: 1px solid rgba(128,128,128,.35); border-radius: 10px; padding: .8rem .9rem; }}
-  .stat b {{ display: block; font-size: 1.5rem; }}
-  .sites {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: .7rem; }}
-  .card {{ border: 1px solid rgba(128,128,128,.35); border-radius: 10px; padding: .9rem 1rem; }}
-  .card h3 {{ margin: 0 0 .3rem; font-size: 1rem; }}
-  .bar {{ display: grid; grid-template-columns: 150px 1fr 60px; gap: .5rem; align-items: center; margin: .3rem 0; font-size: .9rem; }}
-  .bt {{ height: 10px; background: rgba(128,128,128,.2); border-radius: 6px; overflow: hidden; }}
-  .bf {{ display: block; height: 100%; }}
-  .bn {{ text-align: right; font-variant-numeric: tabular-nums; }}
-  table {{ border-collapse: collapse; width: 100%; font-size: .84rem; }}
-  th, td {{ text-align: left; padding: .35rem .45rem; border-bottom: 1px solid rgba(128,128,128,.3); }}
-  td.on {{ outline: 2px solid #4b7bec; }}
-  svg {{ width: 100%; height: auto; color: inherit; }}
-  a {{ color: inherit; }}
-</style>
-</head>
-<body>
-<main>
-  <h1>InfraMap01 — JanSetu Digital Seva Foundation</h1>
-  <p class="muted">Synthetic organisation · INFRAMAP-01 · seed {org.get('seed', 20261228)} · generated from conf/</p>
-
-  <div class="stats">
-    <div class="stat"><b>{n_dev}</b>devices</div>
-    <div class="stat"><b>{n_ppl}</b>staff</div>
-    <div class="stat"><b>{org['totals']['sites']}</b>sites</div>
-    <div class="stat"><b>{threats['threat_level']}</b>{len(threats['cards'])} of {len(library)} threat cards in play</div>
-  </div>
-
-  <h2>The estate</h2>
-  <div class="sites">
-    {''.join(site_cards)}
-  </div>
-
-  <h2>Network map</h2>
-  {svg}
-  <p class="muted">Synthetic addressing in RFC 1918 space. Tunnels: WireGuard to the cloud VPC.</p>
-
-  <h2>Fleet</h2>
-  {bar('Android tablets', types.get('android_tablet', 0), n_dev)}
-  {bar('Desktops', types.get('desktop', 0), n_dev)}
-  {bar('Laptops', types.get('laptop', 0), n_dev)}
-  <p class="muted">OS: {', '.join(f'{k} {v}' for k, v in oses.most_common())}</p>
-  <h2>Compliance and patch age</h2>
-  {bar('Compliant', comp.get('COMPLIANT', 0), n_dev, '#2f9e44')}
-  {bar('Non-compliant', comp.get('NON_COMPLIANT', 0), n_dev, '#e03131')}
-  {bar('Encrypted', enc, n_dev, '#2f9e44')}
-  {bar('Patched ≤ 14 days', fresh, n_dev, '#2f9e44')}
-  {bar('15–60 days', mid, n_dev, '#f08c00')}
-  {bar('Over 60 days', stale, n_dev, '#e03131')}
-  <p class="muted">State: {', '.join(f'{k} {v}' for k, v in state.items())}</p>
-
-  <h2>Threat pack at {threats['threat_level']}</h2>
-  <table>
-    <thead><tr><th>Card</th><th>Scenario</th><th>Level</th><th>CSF</th><th>800-53</th><th>ATT&amp;CK</th><th>OCSF</th><th>Clock</th></tr></thead>
-    <tbody>{card_rows}</tbody>
-  </table>
-
-  <h2>Size × threat-level matrix</h2>
-  <table>
-    <thead><tr><th>Size</th>{head}</tr></thead>
-    <tbody>{''.join(rows)}</tbody>
-  </table>
-  <p class="muted">Highlighted: S2 at {threats['threat_level']} — the reference map. Each cell is a buildable variant.</p>
-
-  <p class="muted">Part of the <a href="../">JanSetu portal</a>.</p>
-</main>
-</body>
-</html>
-"""
-    (SITE / "map.html").write_text(html)
-    print("visual map built:", SITE / "map.html")
+    (SITE / "variants.json").write_text(json.dumps(data, indent=2) + "\n")
+    (SITE / "map.html").write_text(PAGE.replace("__DATA__", json.dumps(data, ensure_ascii=False)))
+    print("interactive map built:", SITE / "map.html")
 
 
 if __name__ == "__main__":

@@ -88,8 +88,8 @@ def token(seed: int, kind: str, value: str) -> str:
     return {"serial": "SNT-", "mac": "MCT-", "imei": "IMT-"}[kind] + digest
 
 
-def build(map_conf: dict, variants: dict, size_id: str, threat: str) -> dict:
-    seed = int(map_conf["map"]["seed"])
+def build(map_conf: dict, variants: dict, size_id: str, threat: str, seed_override: int | None = None) -> dict:
+    seed = int(seed_override if seed_override is not None else map_conf["map"]["seed"])
     rng = random.Random(seed)
     sizes = {s["id"]: s for s in variants["sizes"]}
     size = sizes[size_id]
@@ -309,6 +309,7 @@ def main() -> None:
     ap.add_argument("--size", default="S2")
     ap.add_argument("--threat", default=None)
     ap.add_argument("--out", default=str(DATA))
+    ap.add_argument("--seed", type=int, default=None)
     args = ap.parse_args()
 
     map_conf, variants, threats, network = load_conf()
@@ -316,7 +317,7 @@ def main() -> None:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
-    built = build(map_conf, variants, args.size, threat)
+    built = build(map_conf, variants, args.size, threat, args.seed)
 
     write_json(out / "people.json", built["people"])
     write_json(out / "devices.json", built["devices"])
@@ -356,7 +357,7 @@ def main() -> None:
         "map_id": map_conf["map"]["id"],
         "size": args.size,
         "threat_level": threat,
-        "seed": map_conf["map"]["seed"],
+        "seed": args.seed if args.seed is not None else map_conf["map"]["seed"],
         "synthetic": True,
         "counts": org["totals"],
         "files": files,
