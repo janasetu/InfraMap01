@@ -79,7 +79,7 @@ __LEVELS__
   <p><code>python3 code/generate.py --size S3 --threat TL-4 --out out/S3-TL4</code></p>
   <p class="muted">A variant is parameters, not a copy. __VARIANTS__ variants from one generator.</p>
 
-  <p class="muted">Source: <a href="https://github.com/janasetu/InfraMap01">github.com/janasetu/InfraMap01</a></p>
+  <p class="muted"><a href="map.html">Visual map</a> · <a href="../">JanSetu portal</a></p>
 </main>
 </body>
 </html>
