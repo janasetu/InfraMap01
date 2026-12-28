@@ -1,0 +1,268 @@
+{"time": "2026-12-28T00:03:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0013", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T00:11:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0006", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T00:12:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0010", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T00:31:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0004", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T00:39:00Z", "class_uid": 3002, "class_name": "Authentication", "device_id": "JDSF-D-0002", "site": "BLR", "activity": "logon_success"}
+{"time": "2026-12-28T00:44:00Z", "class_uid": 3002, "class_name": "Authentication", "device_id": "JDSF-D-0003", "site": "BLR", "activity": "logon_failure"}
+{"time": "2026-12-28T00:45:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0036", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T01:00:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0026", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T01:08:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0053", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T01:10:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0054", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T01:21:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0043", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T01:27:00Z", "class_uid": 2004, "class_name": "Detection Finding", "device_id": "JDSF-D-0003", "site": "BLR", "activity": "policy_violation"}
+{"time": "2026-12-28T01:38:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0031", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T01:38:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0033", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T01:38:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0049", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T01:51:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0003", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T01:52:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0031", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T02:01:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0021", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T02:01:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0026", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T02:10:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0014", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T02:15:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0031", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T02:16:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0029", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T02:17:00Z", "class_uid": 2004, "class_name": "Detection Finding", "device_id": "JDSF-D-0001", "site": "BLR", "activity": "policy_violation"}
+{"time": "2026-12-28T02:25:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0047", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T02:28:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0023", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T02:54:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0060", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T02:57:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0045", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T02:58:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0007", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T02:58:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0028", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T03:16:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0009", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T03:16:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0012", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T03:19:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0001", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T03:20:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0044", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T03:31:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0040", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T03:33:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0007", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T03:33:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0022", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T03:49:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0047", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T03:50:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0043", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T03:59:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0027", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T04:06:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0058", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T04:09:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0055", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T04:26:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0023", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T04:31:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0033", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T04:34:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0038", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T04:34:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0045", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T04:37:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0016", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T04:39:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0030", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T04:49:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0056", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T04:59:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0034", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T05:01:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0037", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T05:06:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0004", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T05:08:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0027", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T05:17:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0020", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T05:29:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0029", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T05:36:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0059", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T05:41:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0024", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T05:46:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0016", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T05:46:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0023", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T05:46:00Z", "class_uid": 3002, "class_name": "Authentication", "device_id": "JDSF-D-0005", "site": "BLR", "activity": "logon_failure"}
+{"time": "2026-12-28T05:53:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0024", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T06:11:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0039", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T06:48:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0035", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T06:50:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0054", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T06:52:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0044", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T06:54:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0058", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T06:57:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0015", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T07:00:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0060", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T07:04:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0015", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T07:11:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0057", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T07:13:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0048", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T07:15:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0039", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T07:21:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0032", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T07:26:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0048", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T07:27:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0025", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T07:27:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0053", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T07:28:00Z", "class_uid": 2004, "class_name": "Detection Finding", "device_id": "JDSF-D-0005", "site": "BLR", "activity": "policy_violation"}
+{"time": "2026-12-28T07:29:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0018", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T07:31:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0032", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T07:35:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0034", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T07:50:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0049", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T07:53:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0022", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T07:59:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0036", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T08:00:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0017", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T08:01:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0029", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T08:11:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0037", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T08:18:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0045", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T08:21:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0016", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T08:22:00Z", "class_uid": 3002, "class_name": "Authentication", "device_id": "JDSF-D-0010", "site": "BLR", "activity": "logon_success"}
+{"time": "2026-12-28T08:31:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0009", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T08:32:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0060", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T08:37:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0058", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T08:49:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0001", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T08:51:00Z", "class_uid": 3002, "class_name": "Authentication", "device_id": "JDSF-D-0017", "site": "BLR", "activity": "logon_success"}
+{"time": "2026-12-28T08:53:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0051", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T08:53:00Z", "class_uid": 3002, "class_name": "Authentication", "device_id": "JDSF-D-0009", "site": "BLR", "activity": "logon_failure"}
+{"time": "2026-12-28T09:00:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0043", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T09:01:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0030", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T09:13:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0008", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T09:14:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0035", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T09:17:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0060", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T09:18:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0013", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T09:23:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0055", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T09:28:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0013", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T09:29:00Z", "class_uid": 3002, "class_name": "Authentication", "device_id": "JDSF-D-0016", "site": "BLR", "activity": "logon_failure"}
+{"time": "2026-12-28T09:41:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0050", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T09:42:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0043", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T09:56:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0031", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T10:01:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0038", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T10:03:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0037", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T10:07:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0007", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T10:08:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0049", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T10:23:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0036", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T10:23:00Z", "class_uid": 3002, "class_name": "Authentication", "device_id": "JDSF-D-0019", "site": "BLR", "activity": "logon_failure"}
+{"time": "2026-12-28T10:29:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0019", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T10:31:00Z", "class_uid": 3002, "class_name": "Authentication", "device_id": "JDSF-D-0020", "site": "BLR", "activity": "logon_failure"}
+{"time": "2026-12-28T10:33:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0011", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T10:37:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0016", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T10:41:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0053", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T10:52:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0035", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T10:53:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0046", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T10:54:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0019", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T11:02:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0009", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T11:04:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0026", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T11:07:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0056", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T11:12:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0012", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T11:13:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0046", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T11:26:00Z", "class_uid": 3002, "class_name": "Authentication", "device_id": "JDSF-D-0004", "site": "BLR", "activity": "logon_failure"}
+{"time": "2026-12-28T11:33:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0040", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T11:36:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0042", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T11:44:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0014", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T11:49:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0032", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T11:50:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0039", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T11:57:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0014", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T11:59:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0047", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T12:02:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0019", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T12:03:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0057", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T12:07:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0024", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T12:13:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0010", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T12:14:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0006", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T12:16:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0041", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T12:17:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0052", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T12:17:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0059", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T12:21:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0004", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T12:29:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0041", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T12:36:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0003", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T12:44:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0034", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T12:47:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0018", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T12:52:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0002", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T13:00:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0015", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T13:06:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0030", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T13:07:00Z", "class_uid": 3002, "class_name": "Authentication", "device_id": "JDSF-D-0006", "site": "BLR", "activity": "logon_failure"}
+{"time": "2026-12-28T13:10:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0038", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T13:14:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0033", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T13:19:00Z", "class_uid": 3002, "class_name": "Authentication", "device_id": "JDSF-D-0008", "site": "BLR", "activity": "logon_failure"}
+{"time": "2026-12-28T13:25:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0028", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T13:28:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0025", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T13:28:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0049", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T13:31:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0056", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T13:39:00Z", "class_uid": 3002, "class_name": "Authentication", "device_id": "JDSF-D-0018", "site": "BLR", "activity": "logon_success"}
+{"time": "2026-12-28T13:47:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0054", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T13:48:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0021", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T14:23:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0020", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T14:30:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0051", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T14:39:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0050", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T14:42:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0015", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T14:47:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0051", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T14:48:00Z", "class_uid": 2004, "class_name": "Detection Finding", "device_id": "JDSF-D-0004", "site": "BLR", "activity": "policy_violation"}
+{"time": "2026-12-28T15:10:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0038", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T15:16:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0035", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T15:17:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0005", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T15:22:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0008", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T15:25:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0020", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T15:28:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0039", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T15:29:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0056", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T15:34:00Z", "class_uid": 2004, "class_name": "Detection Finding", "device_id": "JDSF-D-0007", "site": "BLR", "activity": "policy_violation"}
+{"time": "2026-12-28T15:35:00Z", "class_uid": 2004, "class_name": "Detection Finding", "device_id": "JDSF-D-0002", "site": "BLR", "activity": "policy_violation"}
+{"time": "2026-12-28T15:49:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0011", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T15:51:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0006", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T15:58:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0053", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T16:13:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0029", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T16:15:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0010", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T16:19:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0014", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T16:37:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0055", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T16:38:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0012", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T16:49:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0047", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T16:55:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0058", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T17:05:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0022", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T17:05:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0055", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T17:07:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0026", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T17:14:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0027", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T17:20:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0008", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T17:20:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0022", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T17:26:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0041", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T17:27:00Z", "class_uid": 3002, "class_name": "Authentication", "device_id": "JDSF-D-0013", "site": "BLR", "activity": "logon_success"}
+{"time": "2026-12-28T17:28:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0009", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T17:29:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0003", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T17:37:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0048", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T17:49:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0027", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T17:54:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0021", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T17:57:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0036", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T17:58:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0057", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T18:10:00Z", "class_uid": 3002, "class_name": "Authentication", "device_id": "JDSF-D-0012", "site": "BLR", "activity": "logon_failure"}
+{"time": "2026-12-28T18:19:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0008", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T18:32:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0030", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T18:36:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0017", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T18:48:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0045", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T18:54:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0042", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T19:02:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0005", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T19:03:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0017", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T19:31:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0002", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T19:31:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0040", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T19:42:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0002", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T19:44:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0041", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T19:45:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0028", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T19:51:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0057", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T19:52:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0048", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T19:56:00Z", "class_uid": 3002, "class_name": "Authentication", "device_id": "JDSF-D-0007", "site": "BLR", "activity": "logon_failure"}
+{"time": "2026-12-28T20:04:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0059", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T20:05:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0004", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T20:15:00Z", "class_uid": 3002, "class_name": "Authentication", "device_id": "JDSF-D-0001", "site": "BLR", "activity": "logon_failure"}
+{"time": "2026-12-28T20:16:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0011", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T20:18:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0050", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T20:21:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0051", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T20:22:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0010", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T20:23:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0025", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T20:24:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0052", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T20:31:00Z", "class_uid": 3002, "class_name": "Authentication", "device_id": "JDSF-D-0015", "site": "BLR", "activity": "logon_success"}
+{"time": "2026-12-28T20:32:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0040", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T20:34:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0024", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T20:38:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0044", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T20:39:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0046", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T20:41:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0052", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T20:42:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0059", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T20:47:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0001", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T20:53:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0006", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T20:55:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0037", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T20:56:00Z", "class_uid": 3002, "class_name": "Authentication", "device_id": "JDSF-D-0011", "site": "BLR", "activity": "logon_failure"}
+{"time": "2026-12-28T20:57:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0020", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T20:59:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0013", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T21:00:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0012", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T21:04:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0050", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T21:07:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0018", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T21:11:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0007", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T21:25:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0001", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T21:30:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0021", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T21:31:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0028", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T21:33:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0033", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T21:47:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0034", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T21:56:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0005", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T21:58:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0046", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T22:07:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0019", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T22:11:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0032", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T22:12:00Z", "class_uid": 2004, "class_name": "Detection Finding", "device_id": "JDSF-D-0008", "site": "BLR", "activity": "policy_violation"}
+{"time": "2026-12-28T22:18:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0002", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T22:44:00Z", "class_uid": 2004, "class_name": "Detection Finding", "device_id": "JDSF-D-0006", "site": "BLR", "activity": "policy_violation"}
+{"time": "2026-12-28T22:46:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0018", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T22:46:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0042", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T22:47:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0054", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T22:57:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0011", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T22:58:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0044", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T22:58:00Z", "class_uid": 3002, "class_name": "Authentication", "device_id": "JDSF-D-0014", "site": "BLR", "activity": "logon_success"}
+{"time": "2026-12-28T23:01:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0003", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T23:08:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0042", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T23:10:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0052", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T23:23:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0025", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T23:42:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0023", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T23:48:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0017", "site": "BLR", "activity": "inventory_sync"}
+{"time": "2026-12-28T23:54:00Z", "class_uid": 5001, "class_name": "Device Inventory Info", "device_id": "JDSF-D-0005", "site": "BLR", "activity": "inventory_sync"}

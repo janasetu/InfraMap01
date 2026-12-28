@@ -1,0 +1,61 @@
+{
+  "synthetic": true,
+  "map_id": "INFRAMAP-01",
+  "name": "JanSetu Digital Seva Foundation",
+  "vertical": "institutions",
+  "band": "T1",
+  "sites": [
+    {
+      "id": "BLR",
+      "name": "Bengaluru HQ",
+      "role": "Central administration, programme management, compliance, IT governance",
+      "staff": 65,
+      "roles": {
+        "Leadership": 8,
+        "Finance": 12,
+        "Audit": 6,
+        "ProgrammeManager": 20,
+        "Compliance": 8,
+        "IT": 4,
+        "ProgrammeSupport": 7
+      },
+      "devices": {
+        "laptop": 65
+      }
+    },
+    {
+      "id": "LKO",
+      "name": "Lucknow North Hub",
+      "role": "Grievance call centre, district coordination, data verification",
+      "staff": 180,
+      "roles": {
+        "HelplineAgent": 120,
+        "DistrictCoordinator": 30,
+        "QAOfficer": 30
+      },
+      "devices": {
+        "desktop": 150
+      }
+    },
+    {
+      "id": "BBS",
+      "name": "Bhubaneswar East Field Hub",
+      "role": "Field enrolment, dispatch, community training",
+      "staff": 350,
+      "roles": {
+        "HubTrainer": 30,
+        "FieldEnumerator": 320
+      },
+      "devices": {
+        "android_tablet": 320,
+        "laptop": 30
+      }
+    }
+  ],
+  "totals": {
+    "staff": 595,
+    "devices": 565,
+    "tickets": 120,
+    "sites": 3
+  }
+}

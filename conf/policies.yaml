@@ -1,0 +1,47 @@
+# InfraMap01 baseline policy package.
+# These are the policies the estate is expected to hold; a scenario asserts them.
+
+schema: inframap-policy/v0.1
+baseline: institutions-T1
+
+policies:
+  - id: POL-01
+    name: Disk encryption required
+    applies_to: [laptop, desktop, android_tablet]
+    csf: PR.DS
+    control: SC-28
+  - id: POL-02
+    name: Screen lock, six-digit PIN minimum
+    applies_to: [laptop, desktop, android_tablet]
+    csf: PR.AA
+    control: IA-11
+  - id: POL-03
+    name: Kiosk mode on field tablets, allow-listed apps only
+    applies_to: [android_tablet]
+    csf: PR.PS
+    control: CM-7
+  - id: POL-04
+    name: USB storage blocked on call-centre desktops
+    applies_to: [desktop]
+    csf: PR.PS
+    control: MP-7
+  - id: POL-05
+    name: Patch rings — pilot, Lucknow, Bhubaneswar, field
+    applies_to: [laptop, desktop, android_tablet]
+    csf: PR.PS
+    control: SI-2
+  - id: POL-06
+    name: Lost device — remote lock within 15 minutes
+    applies_to: [laptop, desktop, android_tablet]
+    csf: RS.MI
+    control: AC-19
+  - id: POL-07
+    name: Least privilege, no standing administrator
+    applies_to: [all]
+    csf: PR.AA
+    control: AC-6
+  - id: POL-08
+    name: Log retention 180 days, held in India
+    applies_to: [all]
+    csf: DE.CM
+    control: AU-11

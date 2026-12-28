@@ -1,0 +1,44 @@
+{
+  "schema": "inframap-data/v0.1",
+  "map_id": "INFRAMAP-01",
+  "size": "S2",
+  "threat_level": "TL-3",
+  "seed": 20261228,
+  "synthetic": true,
+  "counts": {
+    "staff": 595,
+    "devices": 565,
+    "tickets": 120,
+    "sites": 3
+  },
+  "files": {
+    "devices.json": {
+      "bytes": 240440,
+      "sha256": "31afc6b68a1369a567f69092832e3aac7cb6a926db9095546784d719f3854dcc"
+    },
+    "events-sample.jsonl": {
+      "bytes": 43776,
+      "sha256": "237b31aafe4b809731c396cb652a0777a300222f410aba519608a442ad06795b"
+    },
+    "network.json": {
+      "bytes": 2973,
+      "sha256": "95cbd6988d88324560d457fb287a869fd9d7ea0ff8c877ee8829b8fa7c2326f3"
+    },
+    "org.json": {
+      "bytes": 1321,
+      "sha256": "ef19f37ce278bf80920897d20fe44d53dbf7cadfa02860a748db654d6453c87d"
+    },
+    "people.json": {
+      "bytes": 158527,
+      "sha256": "b05d7de8803bd87ebc5cc12139f34c2a2bb0d791bd2b809a8397d721d1a57df9"
+    },
+    "threats.json": {
+      "bytes": 9229,
+      "sha256": "a651ecfd58be3ae7422cfcf1a05769c2290f92157938c699767d1927b3457888"
+    },
+    "tickets.json": {
+      "bytes": 36567,
+      "sha256": "03d9217a985fbcd7fb9b39efd6c452063d93528fad31070bd4a568bc45d8d2c3"
+    }
+  }
+}

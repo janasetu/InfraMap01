@@ -1,0 +1,155 @@
+{
+  "schema": "inframap-network/v0.1",
+  "sites": {
+    "BLR": {
+      "subnet": "10.10.0.0/16",
+      "vlans": [
+        {
+          "id": 10,
+          "name": "staff",
+          "subnet": "10.10.10.0/24"
+        },
+        {
+          "id": 20,
+          "name": "guest",
+          "subnet": "10.10.20.0/24"
+        },
+        {
+          "id": 30,
+          "name": "management",
+          "subnet": "10.10.30.0/24"
+        }
+      ],
+      "uplinks": [
+        "ISP-A",
+        "ISP-B"
+      ],
+      "edge": {
+        "kind": "utm-firewall",
+        "dns": "10.10.30.53",
+        "dhcp": "10.10.30.54"
+      }
+    },
+    "LKO": {
+      "subnet": "10.20.0.0/16",
+      "vlans": [
+        {
+          "id": 10,
+          "name": "call-centre",
+          "subnet": "10.20.10.0/24"
+        },
+        {
+          "id": 20,
+          "name": "guest",
+          "subnet": "10.20.20.0/24"
+        },
+        {
+          "id": 30,
+          "name": "management",
+          "subnet": "10.20.30.0/24"
+        }
+      ],
+      "uplinks": [
+        "ISP-A"
+      ],
+      "edge": {
+        "kind": "utm-firewall",
+        "dns": "10.20.30.53",
+        "dhcp": "10.20.30.54"
+      }
+    },
+    "BBS": {
+      "subnet": "10.30.0.0/16",
+      "vlans": [
+        {
+          "id": 10,
+          "name": "hub-staff",
+          "subnet": "10.30.10.0/24"
+        },
+        {
+          "id": 20,
+          "name": "training",
+          "subnet": "10.30.20.0/24"
+        },
+        {
+          "id": 30,
+          "name": "management",
+          "subnet": "10.30.30.0/24"
+        }
+      ],
+      "uplinks": [
+        "ISP-A",
+        "ISP-B"
+      ],
+      "edge": {
+        "kind": "utm-firewall",
+        "dns": "10.30.30.53",
+        "dhcp": "10.30.30.54"
+      }
+    }
+  },
+  "cloud": {
+    "region": "in-south-1 (synthetic)",
+    "vpc": "10.100.0.0/16",
+    "subnets": [
+      {
+        "name": "app",
+        "cidr": "10.100.10.0/24"
+      },
+      {
+        "name": "data",
+        "cidr": "10.100.20.0/24"
+      },
+      {
+        "name": "mgmt",
+        "cidr": "10.100.30.0/24"
+      }
+    ]
+  },
+  "tunnels": [
+    {
+      "from": "BLR",
+      "to": "cloud",
+      "kind": "wireguard",
+      "purpose": "management"
+    },
+    {
+      "from": "LKO",
+      "to": "cloud",
+      "kind": "wireguard",
+      "purpose": "call-centre"
+    },
+    {
+      "from": "BBS",
+      "to": "cloud",
+      "kind": "wireguard",
+      "purpose": "field-sync"
+    }
+  ],
+  "field": {
+    "transport": "4g-5g",
+    "note": "Field tablets reach the cloud over mobile data; no site VPN."
+  },
+  "apps": [
+    {
+      "id": "APP-01",
+      "name": "Field data collection APK",
+      "host": "tablet"
+    },
+    {
+      "id": "APP-02",
+      "name": "Citizen grievance web portal",
+      "host": "cloud"
+    },
+    {
+      "id": "APP-03",
+      "name": "Call-centre CRM",
+      "host": "cloud"
+    },
+    {
+      "id": "APP-04",
+      "name": "Enrolment sync API",
+      "host": "cloud"
+    }
+  ]
+}

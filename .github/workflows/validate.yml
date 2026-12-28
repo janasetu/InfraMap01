@@ -1,0 +1,23 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Regenerate from conf and check the result is unchanged
+        run: |
+          python3 code/generate.py
+          python3 code/build_site.py
+          git diff --exit-code -- data site
+      - name: Validate
+        run: python3 code/validate.py

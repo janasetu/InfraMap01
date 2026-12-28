@@ -1,0 +1,323 @@
+{
+  "threat_level": "TL-3",
+  "cards": [
+    {
+      "id": "TC-01",
+      "title": "Lost or stolen field tablet",
+      "summary": "A field tablet carrying cached enrolment forms and an active e-KYC token is lost in transit.",
+      "level": "TL-1",
+      "csf": "PR.DS",
+      "control": "AC-19",
+      "attack": [
+        "T1409"
+      ],
+      "ocsf": [
+        5001
+      ],
+      "clock": "DPDP",
+      "assertion": "The device is locked or wiped within 15 minutes of the report and cached records are unreadable."
+    },
+    {
+      "id": "TC-02",
+      "title": "Field-worker credentials used to scrape e-KYC at 02:10",
+      "summary": "One field account queries far more citizen records than any colleague, out of shift.",
+      "level": "TL-3",
+      "csf": "DE.AE",
+      "control": "AC-2",
+      "attack": [
+        "T1078"
+      ],
+      "ocsf": [
+        3002
+      ],
+      "clock": "CERT-In 6h",
+      "assertion": "The query volume is flagged within five minutes and the account is suspended pending approval."
+    },
+    {
+      "id": "TC-03",
+      "title": "Credential stuffing on the grievance portal",
+      "summary": "A burst of failed logins from one source against many citizen accounts.",
+      "level": "TL-2",
+      "csf": "DE.CM",
+      "control": "AC-7",
+      "attack": [
+        "T1110.004"
+      ],
+      "ocsf": [
+        3002
+      ],
+      "clock": "none",
+      "assertion": "The burst is detected, rate-limited and reported on the dashboard."
+    },
+    {
+      "id": "TC-04",
+      "title": "Malware on a call-centre desktop",
+      "summary": "An unexpected process chain starts on a Lucknow desktop during a shift.",
+      "level": "TL-2",
+      "csf": "DE.CM",
+      "control": "SI-3",
+      "attack": [
+        "T1204"
+      ],
+      "ocsf": [
+        2004
+      ],
+      "clock": "CERT-In 6h",
+      "assertion": "The detection is raised, the device is isolated after approval, and the ticket is linked."
+    },
+    {
+      "id": "TC-05",
+      "title": "Personal app installed on a field tablet",
+      "summary": "A field worker installs an unapproved app on a contract tablet.",
+      "level": "TL-1",
+      "csf": "PR.PS",
+      "control": "CM-7",
+      "attack": [
+        "T1204"
+      ],
+      "ocsf": [
+        5001
+      ],
+      "clock": "none",
+      "assertion": "The device leaves compliance, the app is listed, and policy blocks it."
+    },
+    {
+      "id": "TC-06",
+      "title": "Unpatched desktop hit by a known CVE",
+      "summary": "A desktop behind on patches is targeted through a published vulnerability.",
+      "level": "TL-3",
+      "csf": "ID.RA",
+      "control": "SI-2",
+      "attack": [
+        "T1203"
+      ],
+      "ocsf": [
+        2004
+      ],
+      "clock": "CERT-In 6h",
+      "assertion": "The device is identified as behind, and the patch ring reaches it."
+    },
+    {
+      "id": "TC-07",
+      "title": "Certificate expiry breaks tablet sync",
+      "summary": "A sync outage across one hub that looks like a network fault.",
+      "level": "TL-1",
+      "csf": "PR.PS",
+      "control": "SC-17",
+      "attack": [],
+      "ocsf": [
+        4001
+      ],
+      "clock": "none",
+      "assertion": "The outage is attributed to the expired certificate, not to the network."
+    },
+    {
+      "id": "TC-09",
+      "title": "SIM swap on a field tablet",
+      "summary": "The SIM in a field tablet is replaced outside the asset process.",
+      "level": "TL-3",
+      "csf": "PR.AA",
+      "control": "IA-4",
+      "attack": [
+        "T1451"
+      ],
+      "ocsf": [
+        5001
+      ],
+      "clock": "none",
+      "assertion": "The SIM change is correlated with the device record and the device is suspended."
+    }
+  ],
+  "all_cards": [
+    {
+      "id": "TC-01",
+      "title": "Lost or stolen field tablet",
+      "summary": "A field tablet carrying cached enrolment forms and an active e-KYC token is lost in transit.",
+      "level": "TL-1",
+      "csf": "PR.DS",
+      "control": "AC-19",
+      "attack": [
+        "T1409"
+      ],
+      "ocsf": [
+        5001
+      ],
+      "clock": "DPDP",
+      "assertion": "The device is locked or wiped within 15 minutes of the report and cached records are unreadable."
+    },
+    {
+      "id": "TC-02",
+      "title": "Field-worker credentials used to scrape e-KYC at 02:10",
+      "summary": "One field account queries far more citizen records than any colleague, out of shift.",
+      "level": "TL-3",
+      "csf": "DE.AE",
+      "control": "AC-2",
+      "attack": [
+        "T1078"
+      ],
+      "ocsf": [
+        3002
+      ],
+      "clock": "CERT-In 6h",
+      "assertion": "The query volume is flagged within five minutes and the account is suspended pending approval."
+    },
+    {
+      "id": "TC-03",
+      "title": "Credential stuffing on the grievance portal",
+      "summary": "A burst of failed logins from one source against many citizen accounts.",
+      "level": "TL-2",
+      "csf": "DE.CM",
+      "control": "AC-7",
+      "attack": [
+        "T1110.004"
+      ],
+      "ocsf": [
+        3002
+      ],
+      "clock": "none",
+      "assertion": "The burst is detected, rate-limited and reported on the dashboard."
+    },
+    {
+      "id": "TC-04",
+      "title": "Malware on a call-centre desktop",
+      "summary": "An unexpected process chain starts on a Lucknow desktop during a shift.",
+      "level": "TL-2",
+      "csf": "DE.CM",
+      "control": "SI-3",
+      "attack": [
+        "T1204"
+      ],
+      "ocsf": [
+        2004
+      ],
+      "clock": "CERT-In 6h",
+      "assertion": "The detection is raised, the device is isolated after approval, and the ticket is linked."
+    },
+    {
+      "id": "TC-05",
+      "title": "Personal app installed on a field tablet",
+      "summary": "A field worker installs an unapproved app on a contract tablet.",
+      "level": "TL-1",
+      "csf": "PR.PS",
+      "control": "CM-7",
+      "attack": [
+        "T1204"
+      ],
+      "ocsf": [
+        5001
+      ],
+      "clock": "none",
+      "assertion": "The device leaves compliance, the app is listed, and policy blocks it."
+    },
+    {
+      "id": "TC-06",
+      "title": "Unpatched desktop hit by a known CVE",
+      "summary": "A desktop behind on patches is targeted through a published vulnerability.",
+      "level": "TL-3",
+      "csf": "ID.RA",
+      "control": "SI-2",
+      "attack": [
+        "T1203"
+      ],
+      "ocsf": [
+        2004
+      ],
+      "clock": "CERT-In 6h",
+      "assertion": "The device is identified as behind, and the patch ring reaches it."
+    },
+    {
+      "id": "TC-07",
+      "title": "Certificate expiry breaks tablet sync",
+      "summary": "A sync outage across one hub that looks like a network fault.",
+      "level": "TL-1",
+      "csf": "PR.PS",
+      "control": "SC-17",
+      "attack": [],
+      "ocsf": [
+        4001
+      ],
+      "clock": "none",
+      "assertion": "The outage is attributed to the expired certificate, not to the network."
+    },
+    {
+      "id": "TC-08",
+      "title": "Rogue API client using a leaked e-KYC token",
+      "summary": "A client outside the estate calls the e-KYC gateway with a valid token.",
+      "level": "TL-4",
+      "csf": "PR.AA",
+      "control": "AC-6",
+      "attack": [
+        "T1078.004"
+      ],
+      "ocsf": [
+        3002
+      ],
+      "clock": "CERT-In 6h",
+      "assertion": "The token is revoked and the client blocked, with the blast radius shown before approval."
+    },
+    {
+      "id": "TC-09",
+      "title": "SIM swap on a field tablet",
+      "summary": "The SIM in a field tablet is replaced outside the asset process.",
+      "level": "TL-3",
+      "csf": "PR.AA",
+      "control": "IA-4",
+      "attack": [
+        "T1451"
+      ],
+      "ocsf": [
+        5001
+      ],
+      "clock": "none",
+      "assertion": "The SIM change is correlated with the device record and the device is suspended."
+    },
+    {
+      "id": "TC-10",
+      "title": "Insider bulk export of citizen records",
+      "summary": "A district coordinator exports far more records than their role needs.",
+      "level": "TL-4",
+      "csf": "DE.CM",
+      "control": "AU-6",
+      "attack": [
+        "T1213"
+      ],
+      "ocsf": [
+        1007
+      ],
+      "clock": "DPDP",
+      "assertion": "The bulk export is flagged, the account reviewed, and the export recorded."
+    },
+    {
+      "id": "TC-11",
+      "title": "Ransomware on the citizen portal workload",
+      "summary": "A cloud workload encrypts its own storage.",
+      "level": "TL-4",
+      "csf": "RS.MA",
+      "control": "CP-9",
+      "attack": [
+        "T1486"
+      ],
+      "ocsf": [
+        2004
+      ],
+      "clock": "CERT-In 6h",
+      "assertion": "The workload is isolated and restored from backup inside the recovery target."
+    },
+    {
+      "id": "TC-12",
+      "title": "Tampered APK update pushed to field tablets",
+      "summary": "An update package is altered before it reaches the field fleet.",
+      "level": "TL-5",
+      "csf": "GV.SC",
+      "control": "SI-7",
+      "attack": [
+        "T1195.002"
+      ],
+      "ocsf": [
+        5001
+      ],
+      "clock": "CERT-In 6h",
+      "assertion": "The signature check rejects the package before it reaches a device."
+    }
+  ]
+}
