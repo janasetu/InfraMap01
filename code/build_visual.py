@@ -90,6 +90,17 @@ PAGE = r"""<!doctype html>
       </tbody>
     </table>
 
+    <h2>Variant preview</h2>
+    <p class="muted">What the generator would produce for this size, scaled from the reference map's mix.
+    The mix is held constant across sizes: 56.6% Android tablets, 26.5% desktops, 16.8% laptops.</p>
+    <div class="grid g3">
+      <div class="card"><h3>Fleet</h3><div id="pv-fleet"></div></div>
+      <div class="card"><h3>OS</h3><div id="pv-os"></div></div>
+      <div class="card"><h3>Compliance</h3><div id="pv-comp"></div></div>
+    </div>
+    <div class="card" style="margin-top:.8rem"><h3>Patch age</h3><div id="pv-patch"></div></div>
+    <p class="muted" id="pv-note"></p>
+
     <h2>The estate</h2>
     <div class="grid g3" id="sites"></div>
 
@@ -237,6 +248,32 @@ function render() {
     sitesEl.appendChild(d);
   });
 
+  // variant preview: scale the reference mix to the chosen size
+  const k = n / DATA.base.devices;
+  const pv = DATA.preview;
+  const bars = (el, items) => {
+    const total = items.reduce((a, x) => a + x[1], 0) || 1;
+    el.innerHTML = items.map(([lab, v]) =>
+      "<div class='bar'><span>" + lab + "</span><span class='bt'><span class='bf' style='width:" +
+      (100 * v / total).toFixed(1) + "%'></span></span><span class='bn'>" + v.toLocaleString() + "</span></div>"
+    ).join("");
+  };
+  bars($("pv-fleet"), Object.entries(pv.fleet).map(([lab, v]) => [lab.replace("android_tablet", "Android tablets"), Math.round(v * k)]));
+  bars($("pv-os"), Object.entries(pv.os).map(([lab, v]) => [lab, Math.round(v * k)]));
+  bars($("pv-comp"), [
+    ["Compliant", Math.round(pv.compliance.COMPLIANT * k)],
+    ["Non-compliant", Math.round(pv.compliance.NON_COMPLIANT * k)],
+    ["Encrypted", Math.round(pv.encrypted * k)]
+  ]);
+  bars($("pv-patch"), [
+    ["≤ 14 days", Math.round(pv.patch.fresh * k)],
+    ["15–60 days", Math.round(pv.patch.mid * k)],
+    ["Over 60 days", Math.round(pv.patch.stale * k)]
+  ]);
+  $("pv-note").textContent = "At " + n.toLocaleString() + " devices the generator writes about " +
+    Math.round(pv.tickets * k).toLocaleString() + " tickets, " + cards.length + " threat cards, " +
+    staff.toLocaleString() + " people and " + b.id + " band data.";
+
   const tb = $("pack");
   tb.innerHTML = "";
   cards.forEach((c) => {
@@ -325,6 +362,22 @@ def main() -> None:
             "vlans": " · ".join(f'{v["name"]} {v["subnet"]}' for v in s["vlans"]),
         })
 
+    from collections import Counter
+
+    ages = [d["days_since_patch"] for d in devices]
+    preview = {
+        "fleet": dict(Counter(d["type"] for d in devices)),
+        "os": dict(Counter(d["os"] for d in devices)),
+        "compliance": dict(Counter(d["compliance"] for d in devices)),
+        "encrypted": sum(1 for d in devices if d["encrypted"]),
+        "patch": {
+            "fresh": sum(1 for a in ages if a <= 14),
+            "mid": sum(1 for a in ages if 15 <= a <= 60),
+            "stale": sum(1 for a in ages if a > 60),
+        },
+        "tickets": 120,
+    }
+
     data = {
         "map": {
             "id": org["map_id"], "name": org["name"], "vertical": org["vertical"], "band": org["band"],
@@ -339,6 +392,7 @@ def main() -> None:
                    "control": c["control"], "attack": c["attack"], "ocsf": c["ocsf"], "clock": c["clock"]}
                   for c in library],
         "sites": sites,
+        "preview": preview,
     }
 
     (SITE / "variants.json").write_text(json.dumps(data, indent=2) + "\n")
