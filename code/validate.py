@@ -118,6 +118,20 @@ def main() -> int:
         if hashlib.sha256(p.read_bytes()).hexdigest() != meta["sha256"]:
             errors.append(f"digest mismatch for {fname}")
 
+    # 9b. CVE dataset present and internally consistent
+    cve_path = DATA / "cve-dataset.json"
+    if not cve_path.exists():
+        errors.append("cve-dataset.json missing — run code/cve_sync.py")
+    else:
+        cve = json.loads(cve_path.read_text())
+        if not cve.get("dataset_date"):
+            errors.append("cve-dataset.json: no dataset_date")
+        if cve.get("counts", {}).get("in_scope") != len(cve.get("entries", [])):
+            errors.append("cve-dataset.json: in_scope count does not match entries")
+        for e in cve.get("entries", [])[:50]:
+            if not e.get("cve", "").startswith("CVE-"):
+                errors.append(f"cve-dataset.json: bad id {e.get('cve')}")
+
     # 10. threat pack is consistent with its level
     level = int(threats["threat_level"].split("-")[1])
     for c in threats["cards"]:

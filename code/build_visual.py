@@ -65,10 +65,15 @@ PAGE = r"""<!doctype html>
         <input type="range" id="devices" min="10" max="60000" step="5" value="565">
       </div>
       <div>
+        <label class="ctl" for="posture">Tooling posture</label>
+        <select id="posture"></select>
+      </div>
+      <div>
         <label class="ctl" for="seed">Seed</label>
         <input type="number" id="seed" value="20261228">
       </div>
     </section>
+    <p class="muted" id="posture-line"></p>
 
     <div class="grid g4 out">
       <div class="stat"><b id="o-band">T1</b><span>fleet band</span></div>
@@ -191,7 +196,7 @@ const BANDS = [
 ];
 const bandOf = (n) => BANDS.find((b) => n <= b.hi) || BANDS[3];
 
-let state = { sizeId: DATA.map.size_id, threat: DATA.map.threat_level, devices: DATA.map.devices, seed: DATA.map.seed };
+let state = { sizeId: DATA.map.size_id, threat: DATA.map.threat_level, devices: DATA.map.devices, seed: DATA.map.seed, posture: DATA.map.posture };
 
 // fill the two list boxes
 DATA.sizes.forEach((s) => {
@@ -204,7 +209,13 @@ DATA.levels.forEach((l) => {
   o.value = l.id; o.textContent = l.id + " — " + l.short;
   $("threat").appendChild(o);
 });
+DATA.postures.forEach((p) => {
+  const o = document.createElement("option");
+  o.value = p.id; o.textContent = p.id + " — " + p.label;
+  $("posture").appendChild(o);
+});
 $("size").value = state.sizeId;
+$("posture").value = state.posture;
 $("threat").value = state.threat;
 $("devices").value = state.devices;
 $("seed").value = state.seed;
@@ -284,7 +295,12 @@ function render() {
     tb.appendChild(tr);
   });
 
-  const vid = state.sizeId + "-" + state.threat;
+  const po = DATA.postures.find((p) => p.id === state.posture) || DATA.postures[0];
+  $("posture-line").textContent = po.id + " " + po.label + " — " + po.summary +
+    " · endpoint: " + po.engines.endpoint + " · ITSM: " + po.engines.itsm +
+    " · SIEM: " + po.engines.siem + " · adapters bound: " + po.adapters;
+
+  const vid = state.sizeId + "-" + state.threat + "-" + state.posture;
   $("variant-id").textContent = "Variant " + vid + " · seed " + state.seed;
   $("cmd").textContent = "python3 code/generate.py --size " + state.sizeId + " --threat " + state.threat +
     " --seed " + state.seed + " --out out/" + vid;
@@ -299,6 +315,7 @@ $("size").addEventListener("change", (e) => {
   render();
 });
 $("threat").addEventListener("change", (e) => { state.threat = e.target.value; render(); });
+$("posture").addEventListener("change", (e) => { state.posture = e.target.value; render(); });
 $("devices").addEventListener("input", (e) => {
   state.devices = parseInt(e.target.value, 10);
   const m = DATA.sizes.find((s) => s.devices === state.devices);
@@ -383,6 +400,7 @@ def main() -> None:
             "id": org["map_id"], "name": org["name"], "vertical": org["vertical"], "band": org["band"],
             "devices": len(devices), "sites": org["totals"]["sites"],
             "threat_level": threats["threat_level"], "size_id": size_id, "seed": 20261228,
+            "posture": "TP-0",
         },
         "base": {"staff": len(people), "devices": len(devices)},
         "sizes": [{"id": s["id"], "label": s["label"], "band": s["band"],
@@ -393,6 +411,7 @@ def main() -> None:
                   for c in library],
         "sites": sites,
         "preview": preview,
+        "postures": variants.get("tooling_postures", []),
     }
 
     (SITE / "variants.json").write_text(json.dumps(data, indent=2) + "\n")

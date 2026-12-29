@@ -33,6 +33,8 @@ HTML = r"""<!doctype html>
     <a href="../index.html">Home</a>
     <a class="on" href="index.html">InfraMap01</a>
     <a href="map.html">Interactive map</a>
+    <a href="command.html">Command</a>
+    <a href="cve.html">CVE</a>
     <a href="../how-to.html">How to use</a>
   </div>
 </div></nav>
@@ -72,12 +74,15 @@ __LEVELS__
 
     <h2>Build a variant</h2>
     <pre><code>python3 code/generate.py --size S3 --threat TL-4 --out out/S3-TL4</code></pre>
-    <p class="muted">A variant is parameters, not a copy: __VARIANTS__ variants from one generator.</p>
+    <p class="muted">A variant is parameters, not a copy: __VARIANTS__ variants from one generator —
+    9 sizes × 5 threat levels × 4 tooling postures.</p>
 
     <h2>Data</h2>
     <ul>
       <li><a href="catalogue.json">catalogue.json</a> — the map entry, sizes and threat levels</li>
-      <li><a href="variants.json">variants.json</a> — sizes, levels, threat cards and sites, machine-readable</li>
+      <li><a href="variants.json">variants.json</a> — sizes, levels, postures, threat cards and sites</li>
+      <li><a href="cve.html">cve.html</a> — the CVE dataset and its date</li>
+      <li><a href="command.html">command.html</a> — the roles and the path of a decision</li>
     </ul>
 
     <p class="muted">Synthetic organisation. Every name, identifier and address is generated.</p>
@@ -100,6 +105,8 @@ __LEVELS__
     derived numbers.</p>
   </aside>
 </main>
+<footer class="foot">InfraMap01 v1.0.0 · synthetic organisation · data of 2026-12-29 ·
+<a href="https://github.com/janasetu/InfraMap01">source</a></footer>
 </body>
 </html>
 """
@@ -113,6 +120,7 @@ def main() -> None:
 
     sizes = variants["sizes"]
     levels = variants["threat_levels"]
+    postures = variants.get("tooling_postures", [])
     catalogue = {
         "schema": "inframap-catalogue/v0.1",
         "map": {
@@ -127,7 +135,8 @@ def main() -> None:
         },
         "sizes": sizes,
         "threat_levels": [{"id": t, "meaning": THREAT_LEVELS[t]} for t in levels],
-        "variants": len(sizes) * len(levels),
+        "postures": [{"id": p["id"], "label": p["label"], "summary": p["summary"]} for p in postures],
+        "variants": len(sizes) * len(levels) * max(1, len(postures)),
     }
     (SITE / "catalogue.json").write_text(json.dumps(catalogue, indent=2) + "\n")
 

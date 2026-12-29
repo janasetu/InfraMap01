@@ -12,6 +12,10 @@
     "sites": 3
   },
   "files": {
+    "cve-dataset.json": {
+      "bytes": 312078,
+      "sha256": "65d89e4f14269beb7ca828f4a9b393144539903040b95ad3f48e4ed6e4906658"
+    },
     "devices.json": {
       "bytes": 240440,
       "sha256": "31afc6b68a1369a567f69092832e3aac7cb6a926db9095546784d719f3854dcc"
@@ -40,5 +44,10 @@
       "bytes": 36567,
       "sha256": "03d9217a985fbcd7fb9b39efd6c452063d93528fad31070bd4a568bc45d8d2c3"
     }
+  },
+  "cve": {
+    "dataset": "CISA KEV + EPSS + NVD CVSS",
+    "dataset_date": "2026-12-29",
+    "in_scope": 877
   }
 }

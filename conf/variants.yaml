@@ -23,3 +23,27 @@ fleet_mix:
   android_tablet: 0.566
   desktop: 0.265
   laptop: 0.168
+
+# Tooling posture: what the organisation already owns, per category.
+# engine = the platform's own engine is active; adapter = an incumbent tool is read through an adapter.
+tooling_postures:
+  - id: TP-0
+    label: Greenfield
+    summary: no incumbent endpoint, service or detection tool
+    engines: {endpoint: engine, itsm: engine, siem: engine}
+    adapters: 0
+  - id: TP-1
+    label: Endpoint tool only
+    summary: an incumbent MDM, no service or detection tool
+    engines: {endpoint: adapter, itsm: engine, siem: engine}
+    adapters: 1
+  - id: TP-2
+    label: Two of three
+    summary: incumbent endpoint and service tools, no detection
+    engines: {endpoint: adapter, itsm: adapter, siem: engine}
+    adapters: 2
+  - id: TP-3
+    label: Fully tooled
+    summary: incumbent endpoint, service and detection tools — the platform is a view
+    engines: {endpoint: adapter, itsm: adapter, siem: adapter}
+    adapters: 3

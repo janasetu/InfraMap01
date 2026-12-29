@@ -362,6 +362,14 @@ def main() -> None:
         "counts": org["totals"],
         "files": files,
     }
+    cve_path = out / "cve-dataset.json"
+    if cve_path.exists():
+        cve = json.loads(cve_path.read_text())
+        manifest["cve"] = {
+            "dataset": cve.get("dataset"),
+            "dataset_date": cve.get("dataset_date"),
+            "in_scope": cve.get("counts", {}).get("in_scope"),
+        }
     write_json(out / "manifest.json", manifest)
     print(json.dumps(manifest["counts"]))
 

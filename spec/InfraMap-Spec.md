@@ -1,6 +1,6 @@
 # InfraMap — specification
 
-**Version** 0.1 · **Status** draft · **Applies to** INFRAMAP-01
+**Version** 1.0 · **Status** released · **Applies to** INFRAMAP-01
 
 An InfraMap is a synthetic organisation rendered as data: its people, devices, network,
 policies, tickets, threat library and scenarios, generated deterministically from a seed.
@@ -35,12 +35,14 @@ It exists so a security platform can be tested end to end without a real estate.
 ## 3. The variant model
 
 ```
-size (S1..S9)  x  threat level (TL-1..TL-5)  =  45 variants
+size (S1..S9)  x  threat level (TL-1..TL-5)  x  tooling posture (TP-0..TP-3)  =  180 variants
 ```
 
 - A **size** sets staff, devices, sites and band.
 - A **threat level** selects the scenario pack: every threat card whose `level` is at or
   below the chosen level is in play.
+- A **tooling posture** sets what the organisation already owns: TP-0 greenfield, TP-1 an
+  endpoint tool, TP-2 two of three, TP-3 fully tooled — an engine or an adapter per category.
 - The fleet mix is held constant across sizes: 56.6% Android tablets, 26.5% desktops,
   16.8% laptops.
 
@@ -55,6 +57,12 @@ fanning the site count out per the size table is a P2 item (see `PLAN.md`).
 4. `python3 code/build_site.py` — rebuild `site/`.
 5. Commit the config, the data and the site together. A published map is immutable:
    changing it is a new version, not an edit in place.
+
+## 4a. The CVE dataset
+
+`data/cve-dataset.json` is a pinned snapshot of CISA KEV + EPSS + NVD CVSS, filtered to the
+estate's vendors. `code/cve_sync.py` refreshes it; the manifest records its date and digest.
+The date is the baseline: a tool reads, checks the estate against it, and acts.
 
 ## 5. What this map is not
 

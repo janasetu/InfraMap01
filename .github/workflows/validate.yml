@@ -19,6 +19,7 @@ jobs:
           python3 code/generate.py
           python3 code/build_site.py
           python3 code/build_visual.py
+          python3 code/build_pages.py
           git diff --exit-code -- data site
       - name: Validate
         run: python3 code/validate.py
